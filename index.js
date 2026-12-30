@@ -54,6 +54,8 @@ function calculateSum(cards) {
 }
 
 function startGame() {
+    messageEl.textContent = ""
+
     players.forEach(player => {
         player.cards = [getRandomCard(), getRandomCard()]
         player.sum = calculateSum(player.cards)
