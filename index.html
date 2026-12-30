@@ -8,38 +8,50 @@
     <link rel="icon" type="image/jpeg" href="images/images%20(3).jpg">
 </head>
 <body>
-    <main class="game-board">
-        <header class="game-header">
-            <p class="eyebrow">Two-player blackjack</p>
-            <h1>BlackJack</h1>
-            <p class="tagline">No clown in the deck, because the real clown is <a href="https://github.com/PREPMND" target="_blank" rel="noopener noreferrer">Srijan</a>.</p>
-            
-        </header>
-        <p id="message-el" aria-live="polite">Start a round for both players.</p>
-        <section class="players" aria-label="Player hands">
-            <article class="player">
-                <h2>Player 1</h2>
-                <p id="player-1-status-el">Waiting</p>
-                <p id="player-1-cards-el">Cards:</p>
-                <p id="player-1-sum-el">Sum: 0</p>
-            </article>
-            <article class="player">
-                <h2>Player 2</h2>
-                <p id="player-2-status-el">Waiting</p>
-                <p id="player-2-cards-el">Cards:</p>
-                <p id="player-2-sum-el">Sum: 0</p>
-            </article>
+    <main class="game-layout">
+        <section class="game-board" aria-label="Blackjack game">
+            <header class="game-header">
+                <p class="eyebrow">Two-player blackjack</p>
+                <h1>BlackJack</h1>
+                <p class="tagline">No clown in the deck, because the real clown is <a href="https://github.com/PREPMND" target="_blank" rel="noopener noreferrer">Srijan</a>.</p>
+            </header>
+            <p id="message-el" aria-live="polite">Start a round for both players.</p>
+            <section class="players" aria-label="Player hands">
+                <article class="player">
+                    <h2 id="player-1-name-el">Player 1</h2>
+                    <p id="player-1-status-el">Waiting</p>
+                    <p id="player-1-cards-el">Cards:</p>
+                    <p id="player-1-sum-el">Sum: 0</p>
+                </article>
+                <article class="player">
+                    <h2 id="player-2-name-el">Player 2</h2>
+                    <p id="player-2-status-el">Waiting</p>
+                    <p id="player-2-cards-el">Cards:</p>
+                    <p id="player-2-sum-el">Sum: 0</p>
+                </article>
+            </section>
+            <section class="scoreboard" aria-label="Round totals">
+                <p><span id="player-1-score-name-el">Player 1</span> wins <span id="player-1-wins-el">0</span></p>
+                <p><span id="player-2-score-name-el">Player 2</span> wins <span id="player-2-wins-el">0</span></p>
+                <p>Draws <span id="draws-el">0</span></p>
+            </section>
+            <div class="controls">
+                <button onclick="startGame()" id="b1">Start game</button>
+                <button onclick="hit()" id="b2" disabled>Hit</button>
+                <button onclick="stand()" id="b3" disabled>Stand</button>
+            </div>
         </section>
-        <section class="scoreboard" aria-label="Round totals">
-            <p>Player 1 wins <span id="player-1-wins-el">0</span></p>
-            <p>Player 2 wins <span id="player-2-wins-el">0</span></p>
-            <p>Draws <span id="draws-el">0</span></p>
-        </section>
-        <div class="controls">
-            <button onclick="startGame()" id="b1">Start game</button>
-            <button onclick="hit()" id="b2" disabled>Hit</button>
-            <button onclick="stand()" id="b3" disabled>Stand</button>
-        </div>
+        <aside class="coin-panel" aria-labelledby="coin-title">
+            <p class="eyebrow">Before the first game</p>
+            <h2 id="coin-title">Who's Player 1?</h2>
+            <p class="coin-description">Give each side a name, then flip to decide who gets Player 1.</p>
+            <label for="heads-player-input">Heads</label>
+            <input id="heads-player-input" type="text" placeholder="Heads player" maxlength="24">
+            <label for="tails-player-input">Tails</label>
+            <input id="tails-player-input" type="text" placeholder="Tails player" maxlength="24">
+            <button id="flip-coin-button" onclick="flipCoin()">Flip coin</button>
+            <p id="coin-result-el" class="coin-result" aria-live="polite">Ready to flip</p>
+        </aside>
     </main>
     <div class="ticker">
         <p class="ticker__text">

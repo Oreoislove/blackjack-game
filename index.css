@@ -16,6 +16,14 @@ body {
     font-weight: 600;
 }
 
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 860px) 250px;
+    align-items: center;
+    gap: 1rem;
+    width: min(100%, 1140px);
+}
+
 .game-board {
     width: min(100%, 860px);
     padding: clamp(1.25rem, 4vw, 2.75rem);
@@ -23,6 +31,67 @@ body {
     border-radius: 24px;
     background: linear-gradient(145deg, rgba(8, 63, 43, 0.96), rgba(5, 39, 31, 0.97));
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.coin-panel {
+    padding: 1.4rem;
+    border: 1px solid rgba(241, 199, 100, 0.45);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(8, 63, 43, 0.96), rgba(5, 39, 31, 0.97));
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+.coin-panel h2 {
+    margin: 0;
+    color: #f1c764;
+    font-size: 1.35rem;
+}
+
+.coin-description {
+    color: #c8d8ce;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.coin-panel label {
+    display: block;
+    margin: 0.9rem 0 0.35rem;
+    color: #f1c764;
+    font-size: 0.8rem;
+}
+
+.coin-panel input {
+    width: 100%;
+    padding: 0.65rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font: inherit;
+}
+
+.coin-panel input:focus-visible {
+    outline: 2px solid #f1c764;
+    outline-offset: 2px;
+}
+
+.coin-panel button {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.coin-result {
+    min-height: 3.5rem;
+    display: grid;
+    place-items: center;
+    margin: 1rem 0 0;
+    padding: 0.7rem;
+    border: 1px solid rgba(241, 199, 100, 0.3);
+    border-radius: 10px;
+    color: #f5dfa1;
+    font-size: 0.9rem;
     text-align: center;
 }
 
@@ -222,6 +291,19 @@ button:disabled {
 
     .players {
         grid-template-columns: 1fr;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .game-board {
+        width: 100%;
+    }
+
+    .coin-panel {
+        order: -1;
     }
 
     .player {

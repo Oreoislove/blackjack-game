@@ -8,8 +8,14 @@ let roundInProgress = false
 let player1Wins = 0
 let player2Wins = 0
 let draws = 0
+let hasStartedGame = false
+let playerNames = ["Player 1", "Player 2"]
 
 const messageEl = document.getElementById("message-el")
+const player1NameEl = document.getElementById("player-1-name-el")
+const player2NameEl = document.getElementById("player-2-name-el")
+const player1ScoreNameEl = document.getElementById("player-1-score-name-el")
+const player2ScoreNameEl = document.getElementById("player-2-score-name-el")
 const player1CardsEl = document.getElementById("player-1-cards-el")
 const player1SumEl = document.getElementById("player-1-sum-el")
 const player2CardsEl = document.getElementById("player-2-cards-el")
@@ -22,6 +28,25 @@ const drawsEl = document.getElementById("draws-el")
 const startButton = document.getElementById("b1")
 const hitButton = document.getElementById("b2")
 const standButton = document.getElementById("b3")
+const headsPlayerInput = document.getElementById("heads-player-input")
+const tailsPlayerInput = document.getElementById("tails-player-input")
+const flipCoinButton = document.getElementById("flip-coin-button")
+const coinResultEl = document.getElementById("coin-result-el")
+
+function flipCoin() {
+    if (hasStartedGame) return
+
+    const headsPlayer = headsPlayerInput.value.trim() || "Heads"
+    const tailsPlayer = tailsPlayerInput.value.trim() || "Tails"
+    const result = Math.random() < 0.5 ? "Heads" : "Tails"
+
+    playerNames = result === "Heads"
+        ? [headsPlayer, tailsPlayer]
+        : [tailsPlayer, headsPlayer]
+
+    coinResultEl.textContent = result + "! " + playerNames[0] + " is Player 1."
+    renderGame()
+}
 
 function getRandomCard() {
     return Math.floor(Math.random() * 13) + 1
@@ -54,6 +79,7 @@ function calculateSum(cards) {
 }
 
 function startGame() {
+    hasStartedGame = true
     messageEl.textContent = ""
 
     players.forEach(player => {
@@ -162,6 +188,11 @@ function renderPlayer(player, cardsEl, sumEl, statusEl, playerNumber) {
 }
 
 function renderGame() {
+    player1NameEl.textContent = playerNames[0]
+    player2NameEl.textContent = playerNames[1]
+    player1ScoreNameEl.textContent = playerNames[0]
+    player2ScoreNameEl.textContent = playerNames[1]
+
     renderPlayer(players[0], player1CardsEl, player1SumEl, player1StatusEl, 0)
     renderPlayer(players[1], player2CardsEl, player2SumEl, player2StatusEl, 1)
 
@@ -173,6 +204,9 @@ function renderGame() {
     hitButton.disabled = !roundInProgress || players[currentPlayer].isStanding ||
         !players[currentPlayer].isAlive
     standButton.disabled = hitButton.disabled
+    flipCoinButton.disabled = hasStartedGame
+    headsPlayerInput.disabled = hasStartedGame
+    tailsPlayerInput.disabled = hasStartedGame
 }
 
 renderGame()

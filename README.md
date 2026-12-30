@@ -6,6 +6,7 @@ Play it live: https://Oreoislove.github.io/blackjack-game/
 
 Features
   --Two-player pass-and-play rounds
+  --Optional pre-game coin flip assigns the Heads/Tails players to Player 1 and Player 2
   --Start a new round and draw cards one at a time
   --Face cards (Jack, Queen, King) count as 10
   --Smart Ace handling: an Ace counts as 11, and drops to 1 automatically if you would otherwise bust
@@ -13,7 +14,8 @@ Features
   --The "New Card" button disables itself when the round is over
 
 How to Play
-  --Click Start Game to deal two cards to each player.
+  --Before the first game, optionally enter each person's name beside Heads or Tails and flip the coin to decide who becomes Player 1.
+  --Click Start Game to deal two cards to each player. If you skip the coin flip, the default Player 1 and Player 2 labels stay in place.
   --The active player clicks Hit to draw or Stand to end their turn.
   --When both players finish, the player closest to 21 wins.
   --A player who goes over 21 busts; if both players bust, the round is a draw.
